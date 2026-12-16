@@ -23,16 +23,17 @@ def gui_lenh_in(ma_sv, so_trang):
 def xem_hang_doi():
     if not hang_doi:
         print("Hang doi in rong.")
-        return
+        return 0
+
+    tong_so_trang = 0
 
     for i, lenh in enumerate(hang_doi, start=1):
         print(f"{i}. Ma SV: {lenh['ma_sv']}, "
               f"So trang: {lenh['so_trang']}")
+        tong_so_trang += lenh["so_trang"]
 
-
+    return tong_so_trang
 def in_tiep():
     pass
 
 
-if __name__ == "__main__":
-    print("Hàng đợi in phòng máy")
