@@ -6,6 +6,12 @@ hang_doi = []
 
 
 def gui_lenh_in(ma_sv, so_trang):
+    if not ma_sv:
+        return False
+
+    if type(so_trang) is not int:
+        return False
+
     if so_trang < 1 or so_trang > TRANG_TOI_DA:
         return False
 
@@ -48,3 +54,22 @@ def in_tiep():
     giay_con -= lenh["so_trang"]
 
     return lenh["so_trang"] * GIA_TRANG
+if __name__ == "__main__":
+    assert gui_lenh_in("", 5) is False
+    assert gui_lenh_in("SV01", "5") is False
+    assert gui_lenh_in("SV01", None) is False
+    assert gui_lenh_in("SV01", 0) is False
+    assert gui_lenh_in("SV01", 21) is False
+
+    assert gui_lenh_in("SV01", 15) is True
+    assert gui_lenh_in("SV01", 5) is False
+    assert gui_lenh_in("SV02", 20) is True
+
+    assert xem_hang_doi() == 35
+    assert in_tiep() == 24000
+    assert giay_con == 15
+    assert in_tiep() == -1
+    assert xem_hang_doi() == 20
+    assert giay_con == 15
+
+    print("Tat ca kiem thu deu thanh cong!")
