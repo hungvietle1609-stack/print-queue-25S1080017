@@ -6,7 +6,14 @@ hang_doi = []
 
 
 def gui_lenh_in(ma_sv, so_trang):
-    pass
+    if so_trang < 1 or so_trang > TRANG_TOI_DA:
+        return False
+
+    hang_doi.append({
+        "ma_sv": ma_sv,
+        "so_trang": so_trang
+    })
+    return True
 
 
 def xem_hang_doi():
