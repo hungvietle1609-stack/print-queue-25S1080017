@@ -1,4 +1,4 @@
-# L-Vi-t-H-ng
+# Lê-Viết-Hưng
 # Quản lý hàng đợi in phòng máy
 
 ## Thông tin sinh viên
