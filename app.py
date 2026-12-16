@@ -6,6 +6,12 @@ hang_doi = []
 
 
 def gui_lenh_in(ma_sv, so_trang):
+    if not ma_sv:
+        return False
+
+    if type(so_trang) is not int:
+        return False
+
     if so_trang < 1 or so_trang > TRANG_TOI_DA:
         return False
 
